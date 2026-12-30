@@ -1,0 +1,64 @@
+name: WILDLANDS Android Package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package-android:
+    name: Cook and package Android ARM64
+    runs-on: [self-hosted, linux, x64, ue5-android]
+    timeout-minutes: 360
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Unreal and Android toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${UE_ROOT:-}" ]]; then
+            echo "::error::UE_ROOT is not set on this self-hosted runner."
+            exit 1
+          fi
+          if [[ -z "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}" ]]; then
+            echo "::error::Set ANDROID_HOME or ANDROID_SDK_ROOT on the runner."
+            exit 1
+          fi
+          if [[ -z "${JAVA_HOME:-}" ]]; then
+            echo "::error::JAVA_HOME is not set on this self-hosted runner."
+            exit 1
+          fi
+          test -x "$UE_ROOT/Engine/Build/BatchFiles/RunUAT.sh"
+          test -d "$JAVA_HOME"
+          echo "Unreal Engine root: $UE_ROOT"
+          echo "Android SDK: ${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          java -version
+
+      - name: Package Development APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/Artifacts/Android"
+          "$UE_ROOT/Engine/Build/BatchFiles/RunUAT.sh" BuildCookRun \
+            -project="$GITHUB_WORKSPACE/WILDLANDS.uproject" \
+            -noP4 \
+            -platform=Android \
+            -clientconfig=Development \
+            -cook -build -stage -pak -package \
+            -arch=arm64 \
+            -allmaps \
+            -utf8output \
+            -prereqs \
+            -archive \
+            -archiveDirectory="$GITHUB_WORKSPACE/Artifacts/Android"
+
+      - name: Upload Android build
+        uses: actions/upload-artifact@v4
+        with:
+          name: WILDLANDS-Android-Development
+          path: Artifacts/Android/
+          if-no-files-found: error
+          retention-days: 14
