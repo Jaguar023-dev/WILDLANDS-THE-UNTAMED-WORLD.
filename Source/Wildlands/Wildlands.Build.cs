@@ -1,0 +1,16 @@
+using UnrealBuildTool;
+
+public class Wildlands : ModuleRules
+{
+    public Wildlands(ReadOnlyTargetRules Target) : base(Target)
+    {
+        PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+        PublicDependencyModuleNames.AddRange(new string[]
+        {
+            "Core",
+            "CoreUObject",
+            "Engine",
+            "InputCore"
+        });
+    }
+}
