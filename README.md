@@ -1,39 +1,27 @@
 # WILDLANDS: THE UNTAMED WORLD
 
-An ambitious, fully offline, open-world adventure for Android phones and tablets, built with Unreal Engine 5.
+An Android-first, fully offline open-world wildlife and exploration game built with Godot 4.8.
 
-## Project status
+## Engine migration
+This project is migrating from Unreal Engine to Godot. Godot is free and open source under the MIT licence. The previous Unreal foundation remains preserved on the Repo branch; this migration is isolated on godot-migration.
 
-**Phase 0 — Foundation and Android build pipeline**
+## Target experience
+- Android phones and tablets.
+- One enormous, continuous African-inspired world.
+- Offline gameplay after installation; no mandatory game servers or downloads.
+- Mountains, valleys, forests, rivers, lakes, oceans, settlements and cities.
+- Wildlife, people, accessible buildings, vehicles, aircraft and boats.
+- Real 3D models, textures, materials, rigs, animation and audio with recorded source/licence details.
+- Local saves and mobile touch controls.
 
-This is the clean starting point for the new WILDLANDS project. It is not a continuation of CITY OF LAWS.
+## Rendering strategy
+The project starts with Godot's Compatibility renderer for broad Android support. Detailed assets, efficient lighting, level-of-detail, occlusion and careful memory budgets will be used to push visual quality while testing on real devices. Godot does not automatically provide Unreal-level graphics; this is a performance-conscious mobile design.
 
-- Engine baseline: Unreal Engine 5.8
-- Target: Android ARM64 phones and tablets
-- Rendering: mobile-first scalable settings
-- Gameplay: designed for fully offline operation
-- Automation: GitHub Actions validation plus a separate Unreal-enabled Android packaging runner
+## Current status
+This is the engine migration foundation. The boot scene is only a project-start test, not a playable world. No finished environment, imported asset library or APK is claimed yet.
 
-## Repository layout
-
-- `WILDLANDS.uproject` — Unreal project descriptor
-- `Source/Wildlands/` — native game module and build targets
-- `Config/` — Android package, maps, input and mobile rendering defaults
-- `.github/workflows/` — validation and Android packaging workflows
-- `Docs/` — setup, build and project decisions
-- `Content/` — Unreal assets will be added here in verified batches
-- `AssetsSource/` — source asset records, licences and import notes
-
-## Important build requirement
-
-A normal GitHub-hosted runner does **not** include Unreal Engine. The Android packaging workflow therefore targets a self-hosted GitHub Actions runner labelled `ue5-android`, with a licensed Unreal Engine installation and the matching Android SDK/NDK/JDK configured. The ordinary validation workflow can run on GitHub-hosted runners immediately.
-
-See [Docs/ANDROID_BUILD.md](Docs/ANDROID_BUILD.md) before attempting to package an APK.
-
-## First development milestone
-
-Establish a reproducible UE project and Android ARM64 packaging path before importing large assets or building the open world. No placeholder asset pack is being represented as finished game content.
-
-## Licence and asset policy
-
-The project source is not yet assigned an open-source licence. Every third-party model, texture, animation, sound or voice asset must have its licence and source recorded before it is committed. Do not commit Epic Marketplace/Fab assets unless their licence permits storage and use in this repository.
+## Layout
+- Scenes/ and Scripts/ contain Godot project files.
+- AssetsSource/ tracks third-party asset sources and licences.
+- Docs/ contains build notes.
+- .github/workflows/ contains GitHub Actions validation.
