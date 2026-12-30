@@ -1,0 +1,14 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.8",
+  "Category": "Games",
+  "Description": "WILDLANDS: THE UNTAMED WORLD — fully offline open-world adventure for Android.",
+  "Modules": [
+    {
+      "Name": "Wildlands",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": []
+}
