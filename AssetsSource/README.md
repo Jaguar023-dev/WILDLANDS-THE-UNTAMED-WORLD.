@@ -1,16 +1,14 @@
 # Asset source and licence register
 
-Every external asset must be checked before import. Record at minimum:
+## First scene: African savanna visual benchmark
 
-| Field | Required information |
-|---|---|
-| Asset name | Exact model/audio/texture name |
-| Original source | Direct source page and creator |
-| Download | Original downloadable file URL or package reference |
-| Licence | Exact licence name and version |
-| Attribution | Required attribution text, if any |
-| Modifications | Changes made during conversion/import |
-| Files committed | Repository paths for the actual downloaded files |
-| Verification | File opens/imports correctly; textures/materials included |
+All listed assets are CC0 1.0 Universal and may be included in an offline game and redistributed with it. The acquisition workflow downloads the binary GLB files into `Assets/Models/`; the game loads only those local files and makes no runtime network requests.
 
-Do not record an asset as acquired until its actual files are present in this repository. Do not commit assets whose licence does not allow the intended use and repository storage.
+| Asset | Source page | Download URL | Intended use |
+|---|---|---|---|
+| Umbrella acacia, LOD1 | https://tevy.dev/models/umbrella-acacia | https://tevy.dev/models/umbrella-acacia/v1/lod1.glb | Main savanna trees |
+| Savanna grass patch, LOD1 | https://tevy.dev/models/savanna-grass-patch | https://tevy.dev/models/savanna-grass-patch/v1/lod1.glb | Foreground and mid-ground grass |
+| Savanna thornbush, LOD2 | https://tevy.dev/models/savanna-thornbush | https://tevy.dev/models/savanna-thornbush/v1/lod2.glb | Bush clusters |
+| Kopje boulder cluster | https://3dassets.dev/assets/savanna-wildlife-kopje-boulder-cluster-e7eee35e | https://cdn.3dassets.dev/assets/6561/v1/model.glb | Rock outcrops |
+
+The Tevy assets and 3DAssets.dev model are published as CC0 1.0. Keep this register with the files. Do not mark an asset as acquired until the corresponding GLB is present and passes the GLB-header check in the asset workflow.
