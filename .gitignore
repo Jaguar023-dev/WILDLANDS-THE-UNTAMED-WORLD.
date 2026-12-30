@@ -1,0 +1,26 @@
+# Unreal generated files
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+.vscode/
+*.sln
+*.suo
+*.user
+*.VC.db
+*.opensdf
+*.sdf
+
+# Build outputs
+Artifacts/
+*.apk
+*.aab
+*.obb
+
+# Local engine / signing configuration
+Engine/
+*.keystore
+*.jks
+key.properties
+local.properties
