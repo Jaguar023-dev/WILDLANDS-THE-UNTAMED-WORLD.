@@ -66,3 +66,5 @@ for filename, size, slug in results:
 lines += ["", "These source files are static GLB meshes unless an individual source page explicitly identifies an animated variant. No skeleton or animation is assumed.", ""]
 (DEST / "SOURCES.md").write_text("\n".join(lines), encoding="utf-8")
 print(f"Validated {len(results)} GLB wildlife assets.")
+
+# Workflow trigger revision: acquisition remains deterministic and repeatable.
