@@ -1,0 +1,59 @@
+name: WILDLANDS Project Validation
+
+on:
+  push:
+    branches: [Repo]
+  pull_request:
+    branches: [Repo]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-project:
+    name: Validate Unreal project foundation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate project descriptor and required files
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path(".")
+          project = json.loads((root / "WILDLANDS.uproject").read_text())
+          assert project["EngineAssociation"] == "5.8", "Unexpected Unreal Engine baseline"
+          assert any(m["Name"] == "Wildlands" for m in project["Modules"]), "Wildlands module missing"
+
+          required = [
+              "Source/Wildlands/Wildlands.Build.cs",
+              "Source/Wildlands/Wildlands.cpp",
+              "Source/Wildlands.Target.cs",
+              "Source/WildlandsEditor.Target.cs",
+              "Config/DefaultEngine.ini",
+              "Config/DefaultGame.ini",
+              "Docs/ANDROID_BUILD.md",
+              ".github/workflows/android-package.yml",
+          ]
+          missing = [p for p in required if not (root / p).is_file()]
+          assert not missing, f"Missing required project files: {missing}"
+
+          engine_ini = (root / "Config/DefaultEngine.ini").read_text()
+          for check in [
+              "PackageName=com.wildlands.untamedworld",
+              "bBuildForArm64=True",
+              "MinSDKVersion=26",
+              "TargetSDKVersion=35",
+          ]:
+              assert check in engine_ini, f"Android setting missing: {check}"
+
+          print("WILDLANDS foundation validation passed.")
+          print(f"Engine baseline: {project['EngineAssociation']}")
+          print("Android target: ARM64, API 26 minimum / API 35 target")
+          PY
